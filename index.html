@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevStore - Java & Tech Courses</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i> <span>DevStore</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#Produtos">Produtos</a></li>
+                <li><a href="#Sobre">Sobre</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+        <button class="close-btn" onclick="toggleCart()">&times;</button>
+        <h2>Seu Carrinho</h2>
+        <div id="cart-items">
+            <p>O carrinho está vazio.</p>
+        </div>
+        <hr>
+        <div class="shipping-section">
+            <h3>Calcular Frete</h3>
+            <input type="text" id="cep" placeholder="Digite seu CEP" maxlength="8">
+            <button onclick="consultarCEP()">Calcular</button>
+            <div id="frete-resultado"></div>
+        </div>
+        <div class="total-section">
+            <p>Total: R$ <span id="total-price">0.00</span></p>
+            <button class="checkout-btn">Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <main>
+        <section class="hero-text" id="Produtos">
+            <h1>Produtos Gamers</h1>
+            <p>Explore nossos produtos os melhores do mercado.</p>
+        </section>
+
+        <section class="products-grid">
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/mouse1.jpeg" class="img-front" alt="Java Front">
+                    <img src="/img/mouse2.jpeg" class="img-back" alt="Java Back">
+                </div>
+                <h3>mouse Gamer</h3>
+                <p>R$ 140,90</p>
+                <button onclick="addToCart('Mouse Gamer', 140.90)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/not1.webp" class="img-front">
+                    <img src="/img/not2.jpeg" class="img-back">
+                </div>
+                <h3>NoteBook Gamer</h3>
+                <p>R$ 7.600,00</p>
+                <button onclick="addToCart('NoteBook Gamer', 600.00)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/teclado1.jpeg" class="img-front">
+                    <img src="/img/teclado2.jpeg" class="img-back">
+                </div>
+                <h3>Teclado Gamer</h3>
+                <p>R$ 299,00</p>
+                <button onclick="addToCart('Teclado', 299.00)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/img1.jpeg" class="img-front">
+                    <img src="/img/img2.jpeg" class="img-back">
+                </div>
+                <h3>Jogo 3d</h3>
+                <p>R$ 450,00</p>
+                <button onclick="addToCart('Jogo 3D', 450.00)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/img3.jpeg" class="img-front">
+                    <img src="/img/img4.jpeg" class="img-back">
+                </div>
+                <h3>Xbox 2</h3>
+                <p>R$ 320,00</p>
+                <button onclick="addToCart('XBox 2', 320.00)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/img5.jpeg" class="img-front">
+                    <img src="/img/img6.jpeg" class="img-back">
+                </div>
+                <h3>Banco de Dados SQL</h3>
+                <p>R$ 190,00</p>
+                <button onclick="addToCart('jogo', 190.00)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/fone1.webp" class="img-front">
+                    <img src="/img/fone2.jpeg" class="img-back">
+                </div>
+                <h3>Azure AI & Cloud</h3>
+                <p>R$ 550,00</p>
+                <button onclick="addToCart('Azure Cloud', 550.00)">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="/img/gamepass1.jpeg" class="img-front">
+                    <img src="/img/gamepass2.jpeg" class="img-back">
+                </div>
+                <h3>Game Pass</h3>
+                <p>R$ 800,00</p>
+                <button onclick="addToCart('GamePass', 800.00)">Adicionar ao Carrinho</button>
+            </div>
+
+        </section>
+
+        <section class="slider-container" id="inicio">
+            <div class="slider">
+                <img src="/img/img5.jpeg" class="slide active">
+                <img src="/img/img6.jpeg" class="slide">
+                <img src="/img/img2.jpeg" class="slide">
+            </div>
+        </section>
+    </main>
+
+    <footer id="Sobre">
+        <div class="social-media">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+        <p>&copy; <span id="anoAtual"></span> DevStore - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="/js/script.js"></script>
+    <script>
+        // Pega o ano atual e insere no span com id "anoAtual"
+        document.getElementById("anoAtual").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
